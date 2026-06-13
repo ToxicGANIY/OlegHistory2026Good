@@ -1,0 +1,388 @@
+   <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Похороны жука Олега</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#050505;
+    color:#b44cff;
+    overflow-x:hidden;
+    min-height:100vh;
+}
+
+/* ДОЖДЬ */
+.rain{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    z-index:0;
+}
+
+.drop{
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:linear-gradient(transparent,#8a2be2);
+    animation:rain linear infinite;
+    opacity:0.4;
+}
+
+.oleg-photo{
+    width:800px;
+    height:800px;
+    object-fit:cover;
+    border-radius:15px;
+    border:3px solid #8a2be2;
+    box-shadow:0 0 20px #8a2be2;
+    margin-bottom:20px;
+}
+
+.repo-photo{
+    width:548px;
+    height:366px;
+    object-fit:cover;
+    border-radius:15px;
+    border:3px solid #8a2be2;
+    box-shadow:0 0 20px #8a2be2;
+    margin-bottom:20px;
+}
+
+.gon-photo{
+    width:600px;
+    height:6000=px;
+    object-fit:cover;
+    border-radius:15px;
+    border:3px solid #8a2be2;
+    box-shadow:0 0 20px #8a2be2;
+    margin-bottom:20px;
+}
+
+@keyframes rain{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+.container{
+    position:relative;
+    z-index:1;
+    max-width:1000px;
+    margin:auto;
+    text-align:center;
+    padding:50px 20px;
+}
+
+h1{
+    font-size:4rem;
+    text-shadow:0 0 20px #8a2be2;
+}
+
+.subtitle{
+    margin-top:10px;
+    color:#c88cff;
+    font-size:1.3rem;
+}
+
+.memorial{
+    margin-top:60px;
+    padding:30px;
+    border:2px solid #8a2be2;
+    border-radius:15px;
+    background:rgba(30,0,50,.3);
+    box-shadow:0 0 20px rgba(138,43,226,.4);
+}
+
+.grave{
+    font-size:8rem;
+    margin:20px 0;
+}
+
+.text{
+    line-height:1.8;
+    color:#ddd;
+}
+
+.candles{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin:40px 0;
+}
+
+.candle{
+    position:relative;
+    width:25px;
+    height:80px;
+    background:#eee;
+    border-radius:4px;
+}
+
+.flame{
+    position:absolute;
+    width:20px;
+    height:25px;
+    background:orange;
+    border-radius:50%;
+    top:-20px;
+    left:2px;
+    filter:blur(1px);
+    animation:flicker .2s infinite alternate;
+}
+
+@keyframes flicker{
+    from{
+        transform:scale(1);
+        opacity:.9;
+    }
+    to{
+        transform:scale(1.1);
+        opacity:1;
+    }
+}
+
+.timer{
+    margin-top:30px;
+    font-size:1.3rem;
+}
+
+.flowersBtn{
+    margin-top:30px;
+    padding:15px 30px;
+    background:#8a2be2;
+    border:none;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+.flowersBtn:hover{
+    background:#a74cff;
+}
+
+.flowers{
+    margin-top:20px;
+    font-size:2rem;
+    min-height:60px;
+}
+
+.book{
+    margin-top:60px;
+    border:2px solid #8a2be2;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(20,0,40,.5);
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:#111;
+    border:1px solid #8a2be2;
+    color:white;
+}
+
+button{
+    margin-top:10px;
+}
+
+.messages{
+    margin-top:20px;
+    text-align:left;
+}
+
+.message{
+    padding:10px;
+    border-bottom:1px solid #4b0082;
+    color:#ddd;
+}
+
+.footer{
+    margin-top:80px;
+    color:#777;
+}
+
+.f{
+    font-size:3rem;
+    margin-top:30px;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.2);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="rain" id="rain"></div>
+
+<div class="container">
+
+<h1>🪦 Похороны жука Олега</h1>
+
+<p class="subtitle">
+Светлая память нашему маленькому другу
+</p>
+
+<div class="candles">
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+</div>
+
+<div class="memorial">
+<div class="flowers" id="flowers"></div>
+<div class="timer" id="timer"></div>
+
+<div class="f">F</div>
+
+<button class="flowersBtn" onclick="flower()">
+🌹 Возложить цветы
+</button>
+
+<div class="grave">Олег</div>
+<img src="oleg.png" alt="Жук Олег" class="oleg-photo">
+<p class="text">
+Сегодня мы собрались здесь, чтобы поминуть
+жука Олега.<br><br>
+
+Он прожил долгую жизнь и тяжёлую.<br>
+Никакие испытания не были для него трудностью.<br>
+Патрулировав нас.<br>
+Оставив след в наших сердцах.
+</p>
+
+<img src="gon.png" alt="gon" class="gon-photo">
+<p class="text">
+Жук Олег Был найден этим юношей в закрытом ото всех помещении.<br><br>
+Он нашёл его в саду среди болигловов и красных цветов.<br>
+Юноша посстояно приходил советоваться с жуком олегом ведь он был его наставником философом.<br>
+Однако на 4 день Юноша Увидел лишь труп Жука Олега.<br>
+Он был так зол что был готов убить кого нибудь однако это был другой жук.
+А убийцей лжеолега был Другой Юный человек который хотел устроить хаос в закрытом помещении.
+</p>
+
+<img src="scout.jpg" alt="Жук Олег" class="oleg-photo">
+<img src="scout2.jpg" alt="Жук Олег" class="oleg-photo">
+<img src="scout3.jpg" alt="Жук Олег" class="oleg-photo">
+
+<img src="repo.png" alt="Жук Олег" class="repo-photo">
+<p class="text">
+Во время одной из наших экспедиций в Академию Swiftbroom...<br><br>
+Киррил Обнаружил Жука Олега.<br>
+Я был сильно удивлён тому что Жук Олег оказался в таком месте.<br>
+Я конечно не хотел продавать его Таксмену потому что я боялся что он просто убьёт его.<br>
+Но однако жук олег не был терпилой и не принял мою помощь.
+И ОН ПРЫГНУЛ НА ПОЛ РАЗЛОМАВШИШСЬ НА АТОМЫ!!!😭😭😭😭.	
+мне.. Мне тяжёло говорить но я похоже убил его...
+Прости жук олег я не хотел чтобы ты прыгал от недостатка кислорода от моей хватки грави рукой.
+</p>
+
+<!-- Put this script tag to the <head> of your page -->
+<script type="text/javascript" src="https://vk.ru/js/api/openapi.js?168"></script>
+<script type="text/javascript">
+  VK.init({ apiId: 6244109, onlyWidgets: true });
+</script>
+
+<!-- Put this div tag to the place, where the Comments block will be -->
+<div id="vk_comments"></div>
+<script type="text/javascript">
+  VK.Widgets.Comments("vk_comments", {limit: 10, attach: "*"});
+</script>
+
+<div class="footer">
+2026 © Мемориальный фонд Гандера18
+</div>
+
+</div>
+
+<script>
+// дождь
+const rain = document.getElementById("rain");
+
+for(let i=0;i<120;i++){
+    const drop=document.createElement("div");
+    drop.classList.add("drop");
+
+    drop.style.left=Math.random()*100+"%";
+    drop.style.animationDuration=(Math.random()*1+0.5)+"s";
+    drop.style.opacity=Math.random();
+
+    rain.appendChild(drop);
+}
+
+// таймер
+const deathDate = new Date("2026-05-13T15:30:00");
+
+function updateTimer(){
+    const now=new Date();
+    const diff=now-deathDate;
+
+    const sec=Math.floor(diff/1000);
+    const min=Math.floor(sec/60);
+    const hour=Math.floor(min/60);
+
+    document.getElementById("timer").innerHTML=
+    "С момента гибели прошло: "
+    +hour+" ч "
+    +(min%60)+" мин "
+    +(sec%60)+" сек";
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+// цветы
+let flowers=0;
+
+function flower(){
+    flowers++;
+
+    let text="";
+
+    for(let i=0;i<flowers;i++){
+        text+="🌹 ";
+    }
+
+    document.getElementById("flowers").innerHTML=text;
+}
+
+// книга памяти
+function addMessage(){
+
+    const input=document.getElementById("msg");
+
+    if(input.value.trim()==="") return;
+
+    const div=document.createElement("div");
+    div.className="message";
+    div.textContent=input.value;
+
+    document.getElementById("messages").prepend(div);
+
+    input.value="";
+}
+</script>
+
+</body>
+</html>
